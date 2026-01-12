@@ -1,0 +1,29 @@
+{
+  "name": "figma-audit",
+  "version": "2.0.0",
+  "description": "Compare Figma designs against live web pages - CLI and Web UI",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server"
+  },
+  "keywords": [
+    "figma",
+    "testing",
+    "visual-regression",
+    "design-audit"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
